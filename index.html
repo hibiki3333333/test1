@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Medical Guide | 悩み別美容医療紹介</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #fcf8f7;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        .tab-active {
+            border-bottom: 2px solid #d4a373;
+            color: #d4a373;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-rose-400 tracking-tight">
+                <i class="fa-solid fa-sparkles mr-2"></i>BeautyMedi Guide
+            </h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#" class="hover:text-rose-400">ホーム</a>
+                <a href="#categories" class="hover:text-rose-400">悩みから探す</a>
+                <a href="#about" class="hover:text-rose-400">はじめての方へ</a>
+            </nav>
+            <button class="bg-rose-400 text-white px-4 py-2 rounded-full text-sm hover:bg-rose-500 transition">
+                無料相談を予約
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-rose-50 to-orange-50 py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">「なりたい自分」への最短ルートを。</h2>
+            <p class="text-gray-600 mb-8 max-w-2xl mx-auto">
+                あなたの肌悩みや理想の姿に合わせて、最適な美容医療メニューをご提案します。
+                まずは今の悩みを選んでみてください。
+            </p>
+            <div class="flex flex-wrap justify-center gap-4" id="quick-links">
+                <span class="bg-white px-4 py-2 rounded-full shadow-sm text-sm border border-rose-100">#シミ取り</span>
+                <span class="bg-white px-4 py-2 rounded-full shadow-sm text-sm border border-rose-100">#小顔整形</span>
+                <span class="bg-white px-4 py-2 rounded-full shadow-sm text-sm border border-rose-100">#ポテンツァ</span>
+                <span class="bg-white px-4 py-2 rounded-full shadow-sm text-sm border border-rose-100">#医療脱毛</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <section id="categories" class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex overflow-x-auto space-x-8 mb-10 pb-2 border-b no-scrollbar justify-center">
+                <button onclick="filterCategory('all')" class="category-tab tab-active whitespace-nowrap pb-2 font-medium">すべて</button>
+                <button onclick="filterCategory('skin-spot')" class="category-tab whitespace-nowrap pb-2 font-medium hover:text-rose-400">シミ・くすみ</button>
+                <button onclick="filterCategory('skin-aging')" class="category-tab whitespace-nowrap pb-2 font-medium hover:text-rose-400">しわ・たるみ</button>
+                <button onclick="filterCategory('acne')" class="category-tab whitespace-nowrap pb-2 font-medium hover:text-rose-400">ニキビ・毛穴</button>
+                <button onclick="filterCategory('face-line')" class="category-tab whitespace-nowrap pb-2 font-medium hover:text-rose-400">輪郭・小顔</button>
+            </div>
+
+            <!-- Content Grid -->
+            <div id="treatment-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cards will be injected by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-xl font-bold mb-4">BeautyMedi Guide</h3>
+            <p class="text-gray-400 text-sm mb-8">※当サイトの情報は一般的な紹介であり、実際の効果やリスクについては必ず医師の診察を受けてください。</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+            <p class="text-gray-500 text-xs">&copy; 2024 BeautyMedi Guide. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const treatments = [
+            {
+                id: 1,
+                category: 'skin-spot',
+                title: 'ピコトーニング',
+                description: '低出力のレーザーを顔全体に照射し、メラニンを段階的に減らします。肝斑やくすみ改善に。',
+                tags: ['シミ', '肝斑', '透明感'],
+                pain: '★☆☆☆☆',
+                downtime: 'ほぼなし',
+                price: '約10,000円〜',
+                icon: 'fa-sun'
+            },
+            {
+                id: 2,
+                category: 'skin-aging',
+                title: 'ハイフ (HIFU)',
+                description: '超音波で肌の深層（SMAS筋膜）を加熱し、強力にリフトアップ。切らないたるみ治療の定番。',
+                tags: ['たるみ', 'リフトアップ', '小顔'],
+                pain: '★★★☆☆',
+                downtime: '数日（筋肉痛のような感覚）',
+                price: '約30,000円〜',
+                icon: 'fa-arrow-up-right-dots'
+            },
+            {
+                id: 3,
+                category: 'acne',
+                title: 'ポテンツァ',
+                description: 'マイクロニードルで肌に穴を開け、高周波を流す治療。ニキビ跡や毛穴の開きに劇的効果。',
+                tags: ['ニキビ跡', '毛穴', '肌質改善'],
+                pain: '★★★★☆',
+                downtime: '2〜3日（赤み）',
+                price: '約40,000円〜',
+                icon: 'fa-face-smile-wink'
+            },
+            {
+                id: 4,
+                category: 'face-line',
+                title: 'エラボトックス',
+                description: 'エラの筋肉（咬筋）に注射し、筋肉を小さくすることでシャープな輪郭へ導きます。',
+                tags: ['小顔', 'エラ張り', '食いしばり'],
+                pain: '★☆☆☆☆',
+                downtime: 'ほぼなし',
+                price: '約5,000円〜',
+                icon: 'fa-venus'
+            },
+            {
+                id: 5,
+                category: 'skin-spot',
+                title: 'フォトフェイシャル (IPL)',
+                description: '光エネルギーでシミ、そばかす、赤ら顔を同時に改善。全体的な美白効果が期待できます。',
+                tags: ['美白', 'そばかす', '赤ら顔'],
+                pain: '★★☆☆☆',
+                downtime: 'ほぼなし（数日シミが濃くなる）',
+                price: '約15,000円〜',
+                icon: 'fa-wand-magic-sparkles'
+            },
+            {
+                id: 6,
+                category: 'skin-aging',
+                title: '糸リフト',
+                description: '体内に吸収されるトゲのついた糸を挿入し、物理的にたるみを引き上げます。即効性が高い。',
+                tags: ['強力リフト', 'Vライン', '若返り'],
+                pain: '★★★★☆',
+                downtime: '1〜2週間',
+                price: '約100,000円〜',
+                icon: 'fa-lines-leaning'
+            }
+        ];
+
+        function renderCards(filter = 'all') {
+            const grid = document.getElementById('treatment-grid');
+            grid.innerHTML = '';
+            
+            const filteredData = filter === 'all' 
+                ? treatments 
+                : treatments.filter(item => item.category === filter);
+
+            filteredData.forEach(item => {
+                const card = `
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden category-card flex flex-col">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-rose-50 rounded-full flex items-center justify-center text-rose-400 text-xl">
+                                    <i class="fa-solid ${item.icon}"></i>
+                                </div>
+                                <span class="text-xs font-bold text-rose-300 uppercase tracking-widest">${item.price}</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">${item.title}</h3>
+                            <p class="text-gray-500 text-sm mb-4 leading-relaxed">${item.description}</p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                ${item.tags.map(tag => `<span class="bg-gray-100 text-gray-600 text-[10px] px-2 py-1 rounded">#${tag}</span>`).join('')}
+                            </div>
+                            <div class="space-y-2 border-t pt-4">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-gray-400">痛みの目安</span>
+                                    <span class="text-rose-400 font-medium">${item.pain}</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-gray-400">ダウンタイム</span>
+                                    <span class="text-gray-700 font-medium">${item.downtime}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-auto bg-gray-50 p-4 text-center">
+                            <button class="text-rose-400 text-sm font-bold hover:text-rose-600 transition">
+                                詳細を見る <i class="fa-solid fa-chevron-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function filterCategory(cat) {
+            // Update tabs
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('tab-active');
+                if (tab.getAttribute('onclick').includes(`'${cat}'`)) {
+                    tab.classList.add('tab-active');
+                }
+            });
+            renderCards(cat);
+        }
+
+        // Initialize
+        window.onload = () => renderCards('all');
+    </script>
+</body>
+</html>
