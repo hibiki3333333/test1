@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Guide | 悩み別美容医療提案</title>
+    <style>
+        :root {
+            --primary-color: #f8bbd0;
+            --secondary-color: #f06292;
+            --text-color: #4a4a4a;
+            --bg-color: #fffafb;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        h1 { color: var(--secondary-color); margin: 0; font-size: 1.8rem; }
+        p.subtitle { font-size: 0.9rem; color: #888; margin-top: 0.5rem; }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* フィルターセクション */
+        .filter-section {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 2px solid var(--primary-color);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary-color);
+            color: #fff;
+            border-color: var(--secondary-color);
+        }
+
+        /* カードリスト */
+        .treatment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+        }
+
+        .card-content { padding: 1.5rem; flex-grow: 1; }
+        .tag {
+            font-size: 0.75rem;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .card-title { font-weight: bold; font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .card-desc { font-size: 0.9rem; color: #666; }
+
+        .btn-detail {
+            display: block;
+            text-align: center;
+            background: var(--secondary-color);
+            color: #fff;
+            padding: 0.8rem;
+            text-decoration: none;
+            margin-top: 1rem;
+            border-radius: 0 0 12px 12px;
+            font-weight: bold;
+        }
+
+        /* お気に入りセクション */
+        .history-section {
+            margin-top: 4rem;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 12px;
+            border: 1px dashed var(--primary-color);
+        }
+
+        footer { text-align: center; padding: 3rem; color: #aaa; font-size: 0.8rem; }
+
+        /* アニメーション */
+        .fade-in { animation: fadeIn 0.5s ease forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Beauty Selection</h1>
+    <p class="subtitle">あなたのお悩みに合わせた美容医療の提案</p>
+</header>
+
+<div class="container">
+    <div class="filter-section">
+        <button class="filter-btn active" onclick="filterMenu('all')">すべて</button>
+        <button class="filter-btn" onclick="filterMenu('skin')">美肌・しみ</button>
+        <button class="filter-btn" onclick="filterMenu('shape')">小顔・たるみ</button>
+        <button class="filter-btn" onclick="filterMenu('inject')">注入・シワ</button>
+    </div>
+
+    <div id="treatment-list" class="treatment-grid">
+        </div>
+
+    <div class="history-section">
+        <h3>気になるリスト (ブラウザ保存)</h3>
+        <ul id="fav-list"></ul>
+        <button onclick="clearFavs()" style="border:none; background:none; color: #888; cursor:pointer; font-size: 0.8rem; text-decoration: underline;">リストをクリア</button>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Beauty Guide Static Edition
+</footer>
+
+<script>
+    // データ定義
+    const treatments = [
+        { id: 1, category: 'skin', title: 'フォトフェイシャル', desc: 'IPLという光を照射し、シミやくすみを改善。ダウンタイムが少ない人気治療。', img: 'Skin Care' },
+        { id: 2, category: 'inject', title: 'ヒアルロン酸注入', desc: '溝となったシワを内側から持ち上げ。即効性があり、鼻や顎の形を整えるのにも。', img: 'Injection' },
+        { id: 3, category: 'shape', title: 'ハイフ (HIFU)', desc: '超音波で土台から引き締め。切らないリフトアップとして、たるみ改善に効果的。', img: 'Lift Up' },
+        { id: 4, category: 'skin', title: 'ダーマペン4', desc: '微細な針で肌を再生。毛穴の開き、ニキビ跡の凹凸が気になる方に。', img: 'Skin Texture' },
+        { id: 5, category: 'inject', title: 'ボツリヌス注射', desc: '表情じわの原因となる筋肉をリラックス。エラの張りを抑えて小顔効果も。', img: 'Smooth' },
+        { id: 6, category: 'shape', title: '糸リフト', desc: 'トゲのついた糸で物理的に引き上げ。フェイスラインの即時的な変化を求める方へ。', img: 'V-Line' }
+    ];
+
+    // 初回レンダリング
+    function render(data) {
+        const list = document.getElementById('treatment-list');
+        list.innerHTML = '';
+        data.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card fade-in';
+            card.innerHTML = `
+                <div class="card-img">IMAGE: ${item.img}</div>
+                <div class="card-content">
+                    <span class="tag">${getCategoryName(item.category)}</span>
+                    <div class="card-title">${item.title}</div>
+                    <p class="card-desc">${item.desc}</p>
+                </div>
+                <a href="#" class="btn-detail" onclick="addFav('${item.title}')">気になるリストに追加</a>
+            `;
+            list.appendChild(card);
+        });
+    }
+
+    function getCategoryName(cat) {
+        const names = { skin: '美肌・しみ', shape: '小顔・たるみ', inject: '注入・シワ' };
+        return names[cat] || 'その他';
+    }
+
+    // フィルタリング機能
+    function filterMenu(category) {
+        // ボタンのスタイル切り替え
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.innerText.includes(getCategoryName(category)) || (category === 'all' && btn.innerText === 'すべて')) {
+                btn.classList.add('active');
+            }
+        });
+
+        if (category === 'all') {
+            render(treatments);
+        } else {
+            const filtered = treatments.filter(t => t.category === category);
+            render(filtered);
+        }
+    }
+
+    // ローカルストレージを利用した「気になる」保存機能
+    function addFav(title) {
+        let favs = JSON.parse(localStorage.getItem('beauty_favs') || '[]');
+        if (!favs.includes(title)) {
+            favs.push(title);
+            localStorage.setItem('beauty_favs', JSON.stringify(favs));
+            updateFavDisplay();
+            alert(`${title}をリストに追加しました`);
+        } else {
+            alert('既に追加されています');
+        }
+    }
+
+    function updateFavDisplay() {
+        const favs = JSON.parse(localStorage.getItem('beauty_favs') || '[]');
+        const ul = document.getElementById('fav-list');
+        ul.innerHTML = favs.length ? '' : '<li style="font-size:0.8rem; color:#ccc;">まだありません</li>';
+        favs.forEach(f => {
+            const li = document.createElement('li');
+            li.style.fontSize = '0.9rem';
+            li.textContent = f;
+            ul.appendChild(li);
+        });
+    }
+
+    function clearFavs() {
+        localStorage.removeItem('beauty_favs');
+        updateFavDisplay();
+    }
+
+    // 初期化
+    window.onload = () => {
+        render(treatments);
+        updateFavDisplay();
+    };
+</script>
+
+</body>
+</html>
